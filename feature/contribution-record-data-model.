@@ -1,0 +1,201 @@
+HPE-TECH-001
+
+Human Reference and Evidence Data Model
+
+Project: Human Perspective Engine
+Parent project: HPE-FED-001
+Document type: Technical architecture specification
+Status: Proposed — awaiting implementation and validation
+Version: 1.0
+Date: December 1, 2026
+
+1. Purpose
+
+Define a consistent data model for preserving original human contributions, connecting AI interpretations, recording human verification, and tracking subsequent decisions and changes.
+
+The system must preserve the origin, authorship, context, and historical development of information.
+
+2. Foundational requirements
+
+1. Original human contributions must remain distinguishable from AI-generated content.
+2. Original records must not be silently overwritten.
+3. Every derived record must identify its source when known.
+4. Human and AI contributions must have separate attribution.
+5. Corrections must create traceable historical events.
+6. Missing evidence must be represented as unknown, not invented.
+7. Individual identity records must remain separate.
+8. Access must follow authorization and consent requirements.
+9. Retention and deletion must follow applicable legal requirements.
+10. Implementation and verification must be documented separately from proposals.
+
+3. Core data entities
+
+Entity| Identifier| Purpose
+Human Reference| human_reference_id| Identifies an individual reference record
+Contribution| contribution_id| Preserves original human expression
+Source| source_id| Identifies the origin of information
+AI Analysis| analysis_id| Records AI-generated interpretation
+Evidence| evidence_id| Connects supporting material
+Verification| verification_id| Records human review
+Decision| decision_id| Records consequential decisions
+Relationship| relationship_id| Connects related records
+History Event| event_id| Records changes and activity
+Permission| permission_id| Records consent and authorized use
+
+4. Relationships
+
+- One human reference may have multiple contributions.
+- One contribution may have multiple source references.
+- One contribution may produce multiple AI analyses.
+- One AI analysis may reference multiple evidence records.
+- One contribution or analysis may receive multiple human reviews.
+- One decision may reference multiple contributions, analyses, and evidence records.
+- One record may have multiple historical events.
+- Permissions must identify the individual, purpose, scope, and applicable record.
+
+5. Original contribution record
+
+Required fields:
+
+- contribution_id
+- human_reference_id
+- original_content
+- source_id
+- original_timestamp
+- recorded_timestamp
+- original_context
+- preservation_status
+- privacy_classification
+- permission_reference
+- record_version
+
+Original content must remain separate from subsequent interpretations.
+
+6. AI analysis record
+
+Required fields:
+
+- analysis_id
+- source_contribution_ids
+- AI_system_name
+- AI_system_version
+- analysis_timestamp
+- generated_content
+- uncertainty
+- limitations
+- provenance
+- review_status
+
+AI-generated content must never be represented as original human expression.
+
+7. Human verification record
+
+Required fields:
+
+- verification_id
+- reviewed_record_id
+- reviewer_reference
+- review_timestamp
+- review_result
+- identified_errors
+- correction_reference
+- disagreement_status
+
+A pending review must never be represented as completed verification.
+
+8. Historical event record
+
+Required fields:
+
+- event_id
+- affected_record_id
+- event_type
+- actor_reference
+- event_timestamp
+- previous_version
+- resulting_version
+- reason
+- evidence_reference
+
+Historical events must preserve the sequence of development without silently changing prior records.
+
+9. Proposed JSON representation
+
+{
+  "contribution_id": "HPE-CONTRIB-001",
+  "human_reference_id": "HPE-HUMAN-001",
+  "source_id": "HPE-SOURCE-001",
+  "original_content": {
+    "text": "Original human contribution",
+    "preservation_status": "preserved",
+    "version": 1
+  },
+  "timestamps": {
+    "original": null,
+    "recorded": null,
+    "timezone": null
+  },
+  "ai_analyses": [],
+  "evidence": [],
+  "verifications": [],
+  "decisions": [],
+  "permissions": [],
+  "history_events": [],
+  "implementation_status": "proposed"
+}
+
+Null timestamps indicate information not yet established. Example identifiers are illustrative.
+
+10. Security and privacy
+
+The implementation must provide:
+
+- Authentication and authorization.
+- Individual identity isolation.
+- Encryption in transit and at rest.
+- Role-based access controls.
+- Access and change auditing.
+- Consent and permission tracking.
+- Data minimization.
+- Retention and lawful deletion procedures.
+
+A contribution's source account must not automatically be treated as verified real-world identity.
+
+11. Acceptance tests
+
+Test| Expected result
+HPE-TECH-TEST-001| Original content remains unchanged after AI analysis
+HPE-TECH-TEST-002| AI output retains separate attribution
+HPE-TECH-TEST-003| Multiple interpretations can reference one contribution
+HPE-TECH-TEST-004| Corrections create new historical events
+HPE-TECH-TEST-005| Historical events can be reconstructed chronologically
+HPE-TECH-TEST-006| Unauthorized cross-user access is denied
+HPE-TECH-TEST-007| Missing provenance is explicitly identified
+HPE-TECH-TEST-008| Permission changes are recorded
+HPE-TECH-TEST-009| Decision records reference supporting evidence
+HPE-TECH-TEST-010| Independent evaluators can reproduce documented tests
+
+12. Implementation phases
+
+1. Define data models.
+2. Establish schema validation.
+3. Implement contribution storage.
+4. Implement separate AI analysis storage.
+5. Implement verification and correction history.
+6. Implement identity isolation and access controls.
+7. Implement accountability reporting.
+8. Execute and document acceptance tests.
+
+13. Verification standard
+
+A written specification does not establish implementation.
+
+A successful test does not establish legal compliance.
+
+A verified result requires reproducible evidence, documented test conditions, and an identifiable implementation version.
+
+14. Foundational principle
+
+The Human Perspective Engine must preserve the relationship between existence, identity, original expression, meaning, evidence, time, and the continuous development of understanding.
+
+Original human contributions remain distinguishable from AI interpretations, external research, and subsequent technical development.
